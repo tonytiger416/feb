@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anthony Lipkin — Strategy & Business Development Consultant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --cream: #F6F3EE;
+            --cream-dark: #EDE9E0;
+            --charcoal: #1E1E1E;
+            --charcoal-soft: #3D3D3D;
+            --navy: #1B2D4E;
+            --amber: #C8873A;
+            --amber-light: #D9A060;
+            --stone: #8B8681;
+            --border: #D9D4CA;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 4rem;
+            background: rgba(246, 243, 238, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        nav.scrolled {
+            border-bottom-color: var(--border);
+            box-shadow: 0 1px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal-soft);
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--amber); }
+
+        .nav-cta {
+            padding: 0.55rem 1.4rem !important;
+            background: var(--navy) !important;
+            color: white !important;
+            border-radius: 2px;
+        }
+
+        .nav-cta:hover {
+            background: var(--amber) !important;
+            color: white !important;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background: var(--charcoal);
+            transition: all 0.3s;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 4rem 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--cream-dark) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--amber);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+            line-height: 1.12;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-headline em {
+            font-style: italic;
+            color: var(--navy);
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--charcoal-soft);
+            max-width: 460px;
+            line-height: 1.85;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: var(--navy);
+            color: white;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 500;
+            border-radius: 2px;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: background 0.25s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--amber);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border: 1.5px solid var(--border);
+            color: var(--charcoal-soft);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 500;
+            border-radius: 2px;
+            transition: border-color 0.25s, color 0.25s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        /* Stats card */
+        .hero-card {
+            background: var(--navy);
+            border-radius: 3px;
+            padding: 3rem 2.5rem;
+            color: white;
+            position: relative;
+        }
+
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; right: -10px;
+            width: 100%; height: 100%;
+            border: 1.5px solid var(--amber);
+            border-radius: 3px;
+            z-index: -1;
+        }
+
+        .hero-stat { margin-bottom: 1.75rem; }
+        .hero-stat:last-child { margin-bottom: 0; }
+
+        .hero-stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--amber-light);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-stat-label {
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            font-weight: 400;
+        }
+
+        .hero-stat-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin: 1.5rem 0;
+        }
+
+        /* ── SHARED SECTION ── */
+        section { padding: 6rem 4rem; }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--amber);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--charcoal);
+            margin-bottom: 3rem;
+        }
+
+        /* ── ABOUT ── */
+        .about {
+            background: white;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--charcoal-soft);
+            font-size: 1.02rem;
+            line-height: 1.9;
+            margin-bottom: 1.25rem;
+            font-weight: 300;
+        }
+
+        .about-text p:last-child { margin-bottom: 0; }
+
+        .about-aside {
+            border-left: 2px solid var(--amber);
+            padding-left: 2.5rem;
+        }
+
+        .about-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--navy);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        .credential { margin-bottom: 1.5rem; }
+
+        .credential-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--stone);
+            margin-bottom: 0.3rem;
+        }
+
+        .credential-value {
+            font-size: 0.93rem;
+            color: var(--charcoal);
+        }
+
+        /* ── EXPERIENCE ── */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+        }
+
+        .exp-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .exp-card:hover {
+            border-color: var(--amber);
+            transform: translateY(-3px);
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 100%;
+            background: var(--amber);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .exp-card:hover::before { opacity: 1; }
+
+        .exp-company {
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--amber);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 0.4rem;
+            line-height: 1.3;
+        }
+
+        .exp-date {
+            font-size: 0.78rem;
+            color: var(--stone);
+            margin-bottom: 1.25rem;
+        }
+
+        .exp-desc {
+            font-size: 0.93rem;
+            color: var(--charcoal-soft);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ── SERVICES ── */
+        .services { background: var(--navy); }
+
+        .services .section-title { color: white; }
+        .services .section-label { color: var(--amber-light); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .service-card {
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 3px;
+            padding: 2.5rem;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--amber);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .service-icon {
+            width: 40px; height: 40px;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.9rem;
+            line-height: 1.3;
+        }
+
+        .service-desc {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.85;
+            font-weight: 300;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-top: 1.25rem;
+        }
+
+        .service-list li {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.45);
+            padding: 0.35rem 0;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .service-list li::before {
+            content: '→';
+            color: var(--amber-light);
+            font-size: 0.72rem;
+            flex-shrink: 0;
+        }
+
+        /* ── PROOF ── */
+        .proof {
+            background: var(--cream-dark);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .proof-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-style: italic;
+            color: var(--charcoal);
+            line-height: 1.4;
+        }
+
+        .proof-sectors {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .proof-sector {
+            text-align: center;
+            padding: 1.5rem 1.25rem;
+            background: white;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+        }
+
+        .proof-sector-name {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.3rem;
+        }
+
+        .proof-sector-sub {
+            font-size: 0.75rem;
+            color: var(--stone);
+        }
+
+        /* ── CONTACT ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .contact-text p {
+            color: var(--charcoal-soft);
+            font-size: 1rem;
+            line-height: 1.85;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .contact-detail-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--stone);
+            min-width: 60px;
+            padding-top: 2px;
+        }
+
+        .contact-detail-value {
+            font-size: 0.93rem;
+            color: var(--charcoal);
+        }
+
+        .contact-detail-value a {
+            color: var(--amber);
+            text-decoration: none;
+        }
+
+        .contact-detail-value a:hover { text-decoration: underline; }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group label {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--stone);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: white;
+            border: 1.5px solid var(--border);
+            border-radius: 2px;
+            padding: 0.75rem 1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.93rem;
+            color: var(--charcoal);
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus { border-color: var(--amber); }
+
+        .form-group textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--charcoal);
+            color: rgba(255,255,255,0.4);
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+        }
+
+        footer a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover { color: var(--amber-light); }
+
+        .footer-name {
+            font-family: 'Playfair Display', serif;
+            color: rgba(255,255,255,0.65);
+            font-size: 0.88rem;
+        }
+
+        /* ── ANIMATIONS ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-delay-1 { transition-delay: 0.1s; }
+        .fade-in-delay-2 { transition-delay: 0.2s; }
+        .fade-in-delay-3 { transition-delay: 0.3s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            nav { padding: 1.25rem 1.75rem; }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--cream);
+                flex-direction: column;
+                padding: 1.5rem 1.75rem 2rem;
+                border-bottom: 1px solid var(--border);
+                gap: 1.25rem;
+                align-items: flex-start;
+            }
+
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+
+            .hero, section { padding-left: 1.75rem; padding-right: 1.75rem; }
+
+            .hero-inner,
+            .about-grid,
+            .contact-grid,
+            .proof-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+            .experience-grid,
+            .services-grid,
+            .proof-sectors { grid-template-columns: 1fr; }
+
+            .hero-card::after { display: none; }
+
+            footer {
+                padding: 1.75rem;
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="nav">
+    <a href="#" class="nav-logo">Anthony Lipkin</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-inner">
+        <div>
+            <span class="hero-label">Strategy &amp; Business Development</span>
+            <h1 class="hero-headline">
+                Turning <em>complex challenges</em><br>into measurable growth.
+            </h1>
+            <p class="hero-sub">
+                Senior executive and independent consultant helping organizations grow through sharper strategy, stronger partnerships, and smarter digital products.
+            </p>
+            <div class="hero-actions">
+                <a href="#services" class="btn-primary">What I do</a>
+                <a href="#contact" class="btn-secondary">Work together</a>
+            </div>
+        </div>
+        <div>
+            <div class="hero-card">
+                <div class="hero-stat">
+                    <div class="hero-stat-num">15+</div>
+                    <div class="hero-stat-label">Years of senior leadership</div>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">50+</div>
+                    <div class="hero-stat-label">Organizations advised</div>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">3</div>
+                    <div class="hero-stat-label">Core disciplines — strategy, product, partnerships</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-text fade-in">
+                <span class="section-label">About</span>
+                <h2 class="section-title">A practitioner,<br>not just an advisor.</h2>
+                <p>
+                    I've spent my career in the room where decisions get made — leading business development at growth-stage companies, running consulting and product innovation practices, and building the partnerships that move organizations forward.
+                </p>
+                <p>
+                    At CoreLogic, I built and led a consulting and product innovation arm that partnered with some of North America's most recognized organizations, helping them modernize legacy systems, adopt design thinking, and deliver better digital products.
+                </p>
+                <p>
+                    Today, I bring that same direct, results-driven approach to companies looking to grow, transform, or figure out what's next.
+                </p>
+            </div>
+            <div class="about-aside fade-in fade-in-delay-1">
+                <p class="about-quote">"I help leaders cut through the noise and focus on what actually drives growth."</p>
+                <div class="credential">
+                    <div class="credential-label">Current Role</div>
+                    <div class="credential-value">SVP, Business Development — Intercap Inc.</div>
+                </div>
+                <div class="credential">
+                    <div class="credential-label">Education</div>
+                    <div class="credential-value">B.Comm, Ted Rogers School of Management<br>Toronto Metropolitan University</div>
+                </div>
+                <div class="credential">
+                    <div class="credential-label">Location</div>
+                    <div class="credential-value">Toronto, Ontario</div>
+                </div>
+                <div class="credential">
+                    <div class="credential-label">Industries</div>
+                    <div class="credential-value">Fintech &nbsp;·&nbsp; Real Estate Tech &nbsp;·&nbsp; Advertising &nbsp;·&nbsp; Startups</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+    <div class="section-inner">
+        <span class="section-label">Experience</span>
+        <h2 class="section-title">Where I've done the work.</h2>
+        <div class="experience-grid">
+            <div class="exp-card fade-in">
+                <div class="exp-company">Intercap Inc.</div>
+                <div class="exp-title">SVP, Business Development</div>
+                <div class="exp-date">Present</div>
+                <p class="exp-desc">Driving growth strategy and high-value partnerships for a leading investment and advisory firm. Identifying opportunities, building relationships, and translating strategy into execution across the portfolio.</p>
+            </div>
+            <div class="exp-card fade-in fade-in-delay-1">
+                <div class="exp-company">CoreLogic</div>
+                <div class="exp-title">Consulting &amp; Product Innovation Lead</div>
+                <div class="exp-date">Prior role</div>
+                <p class="exp-desc">Built and led a consulting and product innovation practice serving major North American organizations. Core work spanned design thinking, agile engineering, and modernizing complex legacy systems.</p>
+            </div>
+            <div class="exp-card fade-in fade-in-delay-2">
+                <div class="exp-company">Pinch Financial &nbsp;·&nbsp; Vitality Capital &nbsp;·&nbsp; Abacus</div>
+                <div class="exp-title">Executive Advisor &amp; Operator</div>
+                <div class="exp-date">Multiple engagements</div>
+                <p class="exp-desc">Worked across a portfolio of fintech and capital markets companies at the intersection of product strategy, growth, and go-to-market execution. Built functions from the ground up in fast-moving environments.</p>
+            </div>
+            <div class="exp-card fade-in fade-in-delay-3">
+                <div class="exp-company">TBWA &nbsp;·&nbsp; Dx3 Canada &nbsp;·&nbsp; Allpartners &nbsp;·&nbsp; Sylva</div>
+                <div class="exp-title">Marketing, Media &amp; Agency Leadership</div>
+                <div class="exp-date">Early career</div>
+                <p class="exp-desc">Foundation in brand strategy, digital marketing, and agency operations — developing a cross-disciplinary perspective on how businesses grow from awareness through to conversion and retention.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+    <div class="section-inner">
+        <span class="section-label">Services</span>
+        <h2 class="section-title">How I can help.</h2>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 34L20 6L34 34" stroke="#C8873A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11 25H29" stroke="#C8873A" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <div class="service-name">Business Development &amp; Partnerships</div>
+                <p class="service-desc">Building the relationships and deal structures that create lasting, compounding growth for your organization.</p>
+                <ul class="service-list">
+                    <li>Strategic partnership development</li>
+                    <li>Revenue growth strategy</li>
+                    <li>Deal structuring &amp; negotiation</li>
+                    <li>Market entry &amp; expansion</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in fade-in-delay-1">
+                <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="6" width="12" height="12" rx="1" stroke="#C8873A" stroke-width="1.5"/>
+                    <rect x="22" y="6" width="12" height="12" rx="1" stroke="#C8873A" stroke-width="1.5"/>
+                    <rect x="6" y="22" width="12" height="12" rx="1" stroke="#C8873A" stroke-width="1.5"/>
+                    <rect x="22" y="22" width="12" height="12" rx="1" stroke="#C8873A" stroke-width="1.5"/>
+                </svg>
+                <div class="service-name">Digital Product Strategy</div>
+                <p class="service-desc">Helping organizations build better digital products through clear thinking, user focus, and agile execution.</p>
+                <ul class="service-list">
+                    <li>Product vision &amp; roadmapping</li>
+                    <li>Design thinking facilitation</li>
+                    <li>Agile transformation</li>
+                    <li>Legacy system modernization</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in fade-in-delay-2">
+                <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="14" r="6" stroke="#C8873A" stroke-width="1.5"/>
+                    <path d="M8 34C8 28.477 13.373 24 20 24C26.627 24 32 28.477 32 34" stroke="#C8873A" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <div class="service-name">Organizational Transformation</div>
+                <p class="service-desc">Working with leadership teams to align strategy, culture, and execution for meaningful, sustainable change.</p>
+                <ul class="service-list">
+                    <li>Executive advisory &amp; coaching</li>
+                    <li>Operating model design</li>
+                    <li>Change management</li>
+                    <li>Team structure &amp; alignment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Social Proof -->
+<section class="proof" id="proof">
+    <div class="section-inner proof-grid">
+        <div>
+            <p class="proof-headline">Cross-industry experience that informs every engagement.</p>
+        </div>
+        <div class="proof-sectors">
+            <div class="proof-sector">
+                <div class="proof-sector-name">Financial Services</div>
+                <div class="proof-sector-sub">Fintech, capital markets, lending</div>
+            </div>
+            <div class="proof-sector">
+                <div class="proof-sector-name">Real Estate Technology</div>
+                <div class="proof-sector-sub">Proptech, data &amp; analytics</div>
+            </div>
+            <div class="proof-sector">
+                <div class="proof-sector-name">Marketing &amp; Media</div>
+                <div class="proof-sector-sub">Agencies, digital, brand strategy</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <div class="section-inner">
+        <div class="contact-grid">
+            <div class="fade-in">
+                <span class="section-label">Contact</span>
+                <h2 class="section-title">Let's talk about what you're building.</h2>
+                <p>Whether you have a specific challenge in mind or are still figuring out the right question to ask, I'm happy to have a conversation. Reach out and let's see if there's a fit.</p>
+                <div class="contact-detail">
+                    <span class="contact-detail-label">Email</span>
+                    <span class="contact-detail-value">
+                        <a href="mailto:hello@anthonylipkin.com">hello@anthonylipkin.com</a>
+                    </span>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail-label">LinkedIn</span>
+                    <span class="contact-detail-value">
+                        <a href="https://www.linkedin.com/in/anthonylipkin/" target="_blank" rel="noopener">linkedin.com/in/anthonylipkin</a>
+                    </span>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail-label">Based in</span>
+                    <span class="contact-detail-value">Toronto, Ontario</span>
+                </div>
+            </div>
+            <div class="fade-in fade-in-delay-1">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">What are you working on?</label>
+                        <textarea id="message" name="message" placeholder="Tell me a bit about your situation or what you're looking to accomplish..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <span class="footer-name">Anthony Lipkin</span>
+    <span>&copy; 2026 &nbsp;·&nbsp; Toronto, Ontario</span>
+    <a href="https://www.linkedin.com/in/anthonylipkin/" target="_blank" rel="noopener">LinkedIn ↗</a>
+</footer>
+
+<script>
+    // Sticky nav shadow
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Mobile menu
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+        document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    document.querySelectorAll('#nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('nav-links').classList.remove('open');
+        });
+    });
+
+    // Scroll-triggered fade-ins
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Contact form — opens mail client with prefilled message
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        window.location.href = `mailto:hello@anthonylipkin.com?subject=Consulting inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nReply to: ' + email)}`;
+    });
+</script>
+
+<!--
+═══════════════════════════════════════════════════
+  THINGS TO UPDATE BEFORE GOING LIVE
+═══════════════════════════════════════════════════
+
+  1. EMAIL — Replace "hello@anthonylipkin.com" with your
+     real email address (2 places: contact section + JS at bottom)
+
+  2. HERO STATS — Update "15+" years and "50+" organizations
+     if you'd prefer different numbers
+
+  3. HEADSHOT (optional) — To add your photo, add an <img> tag
+     inside the hero section, replacing or alongside the stats card
+
+  4. CLIENT NAMES — If comfortable naming specific past clients,
+     add them to the "Social Proof" sector cards
+
+  5. CONTACT FORM — Currently opens your mail client. For proper
+     form submissions, sign up at formspree.io (free) and replace
+     the JS submit handler with a fetch() POST to your Formspree endpoint
+
+  6. HOSTING — To put this live, the easiest free options are:
+     - GitHub Pages (free, just push index.html to a repo)
+     - Netlify (free, drag-and-drop the file at netlify.com/drop)
+
+═══════════════════════════════════════════════════
+-->
+
+</body>
+</html>
